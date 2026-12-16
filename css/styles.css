@@ -1,0 +1,178 @@
+/* Palette and type from the Thoughts theme (marcuschiu.com). */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { background: #0f0c09; }
+
+body {
+  font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+  font-size: 19px;
+  line-height: 1.7;
+  color: #cdc1ab;
+  background: #0f0c09;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: #d8a942; color: #0f0c09; }
+
+a {
+  color: #d8a942;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(216, 169, 66, 0.45);
+}
+a:hover { text-decoration-color: #d8a942; }
+
+:focus-visible { outline: 2px solid #d8a942; outline-offset: 3px; border-radius: 2px; }
+main:focus { outline: none; }
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 10;
+  padding: 10px 16px;
+  background: #d8a942;
+  color: #0f0c09;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 14px;
+  text-decoration: none;
+  border-radius: 4px;
+}
+.skip:focus { top: 16px; }
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+strong { color: #ece1cf; font-weight: 600; }
+
+/* hero */
+.hero { padding: 150px 32px 160px; }
+
+h1.name {
+  font-style: italic;
+  font-weight: 500;
+  color: #ece1cf;
+  font-size: clamp(56px, 10vw, 104px);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.strike {
+  text-decoration: line-through;
+  text-decoration-color: #e0604c;
+  text-decoration-thickness: 0.07em;
+}
+
+.subtitle {
+  margin-top: 18px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: #a99e88;
+}
+
+.lead {
+  margin-top: 60px;
+  max-width: 30ch;
+  font-weight: 400;
+  color: #ece1cf;
+  font-size: clamp(26px, 4vw, 42px);
+  line-height: 1.3;
+}
+
+/* example rows: chat on the left, prose on the right */
+.row {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 64px;
+  padding-bottom: 110px;
+}
+
+.section-title {
+  font-style: italic;
+  font-weight: 500;
+  color: #ece1cf;
+  font-size: 30px;
+  line-height: 1.2;
+  margin-bottom: 26px;
+}
+
+.example {
+  padding: 26px 26px 10px;
+  background: #14110b;
+  border: 1px solid #2a2218;
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  line-height: 1.5;
+}
+
+/* padding + negative margin keeps wrapped messages beside the avatar */
+.slack { padding: 0 0 18px 54px; overflow: hidden; }
+
+.slack img {
+  float: left;
+  width: 42px;
+  height: 42px;
+  margin-left: -54px;
+  border-radius: 5px;
+}
+
+.slackname { font-weight: 600; font-size: 14px; color: #ece1cf; }
+.slacktime { font-size: 12px; color: #a99e88; margin-left: 4px; }
+.slackmessage { font-size: 14px; color: #cdc1ab; overflow-wrap: anywhere; }
+
+.sectionright { padding-top: 62px; }
+.sectionright p { margin: 0 0 1.2em; }
+
+.sectionright ul { list-style: none; margin: -0.4em 0 1.3em 0.4em; color: #b3a891; }
+.sectionright li { margin: 0.25em 0; }
+.nonos li::before { content: '×'; color: #e0604c; font-weight: 600; padding-right: 10px; }
+.yepyep li::before { content: '✓'; color: #8fbf6a; font-weight: 600; padding-right: 10px; }
+
+/* footer */
+footer {
+  padding-top: 40px;
+  padding-bottom: 90px;
+  border-top: 1px solid #2a2218;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #a99e88;
+}
+footer p { margin-bottom: 1em; max-width: 80ch; }
+
+.other-languages p,
+.other-languages ul,
+.other-languages li { display: inline; }
+.other-languages li::after { content: ','; }
+.other-languages li:last-child::before { content: '& '; }
+.other-languages li:last-child::after { content: '.'; }
+
+@media (max-width: 768px) {
+  .container, .hero { padding-left: 20px; padding-right: 20px; }
+  .hero { padding-top: 72px; padding-bottom: 80px; }
+  .lead { margin-top: 40px; }
+  .row { grid-template-columns: 1fr; gap: 32px; padding-bottom: 72px; }
+  .sectionright { padding-top: 0; }
+  .section-title { font-size: 25px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  html, body { background: #fff; color: #000; }
+  body { font-size: 12pt; }
+  h1.name, .lead, .section-title, strong, .slackname { color: #000; }
+  .subtitle, .slacktime, footer, .sectionright ul { color: #333; }
+  .example { background: #fff; border-color: #999; }
+  .slackmessage { color: #000; }
+  a { color: #000; }
+  .hero { padding: 0 0 24pt; }
+  .row { break-inside: avoid; padding-bottom: 24pt; }
+  .skip { display: none; }
+}
